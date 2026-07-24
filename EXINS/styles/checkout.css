@@ -1,0 +1,103 @@
+body {
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    margin: auto;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+p {
+    font-size: 20px;
+    color: #403935;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 2px solid #f4f4f4;
+    padding-bottom: 15px;
+}
+
+label {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13px;
+    color: #403935;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #dcd6d0;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #fb6f04 !important;
+    outline: none !important;
+    box-shadow: 0 0 5px rgba(251, 111, 4, 0.2);
+}
+
+input[readonly] {
+    background-color: #faf9f6;
+    color: #555;
+    font-weight: bold;
+}
+
+textarea {
+    resize: vertical;
+}
+
+#changeDisplay {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 5px 0 15px 0;
+    color: #fb6f04;
+}
+
+#submitorcancel {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#submitorcancel input,
+#submit {
+    flex: 1;
+    background-color: #fb6f04;
+    border-radius: 8px;
+    border: none;
+    padding: 14px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 0;
+}
+
+#submitorcancel input:hover,
+#submit:hover {
+    background-color: #e06303;
+}

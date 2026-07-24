@@ -1,0 +1,96 @@
+body {
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #403935;
+}
+
+form {
+    background-color: rgb(255, 255, 255);
+    padding: 40px;
+    border-radius: 12px;
+    margin: auto;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+input,
+select {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #dcd6d0;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #fb6f04 !important;
+    outline: none !important;
+    box-shadow: 0 0 5px rgba(251, 111, 4, 0.2);
+}
+
+p {
+    text-align: center;
+    font-size: 24px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #403935;
+}
+
+#submitorcancel {
+    display: flex;
+    gap: 20px;
+}
+
+#submitorcancel input {
+    flex: 1;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+input[type="submit"],
+#submit,
+#reset {
+    background-color: #fb6f04;
+    border-radius: 8px;
+    border: none;
+    padding: 15px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover,
+#submit:hover {
+    background-color: #e06303;
+}
+
+#reset {
+    background-color: #ffffff;
+    color: #fb6f04;
+    border: 1px solid #fb6f04;
+}
+
+#reset:hover {
+    background-color: #fff3e0;
+}
+
+label {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 12px;
+    color: #403935;
+    padding-bottom: 8px;
+    display: block;
+    font-weight: bold;
+}

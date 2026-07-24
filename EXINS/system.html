@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKsur+ Dashboard</title>
+    <link rel="stylesheet" href="styles/system.css">
+</head>
+<body>
+    <nav>
+        <h1>JKsur+</h1>
+        <ul>
+            <li><a href="dashboard/dashboard.php" target="contentFrame">Dashboard</a></li>
+            <li><a href="Shop/shop.php" target="contentFrame">Shop</a></li>
+            <hr>
+            <li>Inventory Management
+                <ul class="submenu">
+                    <li><a href="inventory/bale/management_bale.php" target="contentFrame">Bale</a></li>
+                    <li><a href="inventory/product_category/management_category.php" target="contentFrame">Product Category</a></li>
+                    <li><a href="inventory/product_management/management_product.php" target="contentFrame">Product</a></li>
+                    <li><a href="inventory/supplier/supplier_management.php" target="contentFrame">Supplier</a></li>
+                </ul>
+            </li>
+            <hr>
+            <li>Finance Management
+                <ul class="submenu">
+                    <li><a href="finance/expense_management/management_expense.php" target="contentFrame">Expense</a></li>
+                    <li><a href="finance/expense_categories/management_expense_category.php" target="contentFrame">Expense Category</a></li>
+                    <li><a href="finance/transactions/transactions.php" target="contentFrame">Transactions</a></li>
+                </ul>
+            </li>
+            <hr>
+            <li>Business Intelligence
+                <ul class="submenu">
+                    <li><a href="bus_int/prediction/templates/index1.html" target="contentFrame">Sales Forecasting</a></li>
+                    <li><a href="bus_int/analytics/analytics.php" target="contentFrame">Analytics</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <iframe name="contentFrame" src="dashboard/dashboard.php" frameborder="0"></iframe>
+</body>
+</html>

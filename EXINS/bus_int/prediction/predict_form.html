@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Forecasting Prediction Tool</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 500px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin: auto; }
+        h2 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, select { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; background: #007BFF; color: white; border: none; padding: 10px; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e9ecef; border-left: 5px solid #28a745; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sales Forecast Generator</h2>
+    <form id="predictionForm">
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <input type="text" id="category" value="Shirts" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="year">Year:</label>
+            <input type="number" id="year" value="2026" required>
+        </div>
+
+        <div class="form-group">
+            <label for="month">Month (1-12):</label>
+            <input type="number" id="month" min="1" max="12" value="7" required>
+        </div>
+
+        <div class="form-group">
+            <label for="day">Day (1-31):</label>
+            <input type="number" id="day" min="1" max="31" value="22" required>
+        </div>
+
+        <div class="form-group">
+            <label for="dayOfWeek">Day of Week (0=Sun, 1=Mon, ... 6=Sat):</label>
+            <input type="number" id="dayOfWeek" min="0" max="6" value="2" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lag1">Lag 1 (Previous Day Sales):</label>
+            <input type="number" step="any" id="lag1" value="5200" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lag7">Lag 7 (Sales from 7 days ago):</label>
+            <input type="number" step="any" id="lag7" value="4800" required>
+        </div>
+
+        <div class="form-group">
+            <label for="rolling7">Rolling 7 (7-Day Average Sales):</label>
+            <input type="number" step="any" id="rolling7" value="5000" required>
+        </div>
+
+        <button type="submit">Generate Prediction</button>
+    </form>
+
+    <div id="resultBox" class="result-box">
+        <h3>Prediction Result:</h3>
+        <p id="predictionOutput" style="font-size: 18px; font-weight: bold; color: #28a745;"></p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Gather values from form inputs
+        const requestData = {
+            Category: document.getElementById('category').value,
+            Year: parseInt(document.getElementById('year').value),
+            Month: parseInt(document.getElementById('month').value),
+            Day: parseInt(document.getElementById('day').value),
+            DayOfWeek: parseInt(document.getElementById('dayOfWeek').value),
+            Lag1: parseFloat(document.getElementById('lag1').value),
+            Lag7: parseFloat(document.getElementById('lag7').value),
+            Rolling7: parseFloat(document.getElementById('rolling7').value)
+        };
+
+        try {
+            // Send POST request to your Flask API
+            const response = await fetch('http://127.0.0.1:5000/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(requestData)
+            });
+
+            const data = await response.json();
+            
+            const resultBox = document.getElementById('resultBox');
+            const output = document.getElementById('predictionOutput');
+
+            if (response.ok && data.prediction !== undefined) {
+                output.innerText = `Predicted Sales: ${parseFloat(data.prediction).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            } else {
+                output.innerText = "Error: " + (data.error || "Could not generate prediction.");
+            }
+            resultBox.style.display = 'block';
+
+        } catch (error) {
+            console.error('Error connecting to Flask API:', error);
+            alert('Failed to connect to the Flask server. Make sure it is running on port 5000.');
+        }
+    });
+</script>
+
+</body>
+</html>

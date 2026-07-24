@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Forecasting Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .main-container { max-width: 800px; margin: auto; }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; background: #007BFF; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 15px; background: #e2f0d9; border: 1px solid #c3e6cb; color: #155724; border-radius: 4px; text-align: center; font-size: 18px; }
+        .error { margin-top: 20px; padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; border-radius: 4px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="card">
+        <h2>Sales Forecasting Form</h2>
+        
+        <form action="http://127.0.0.1:5000/forecast-form" method="POST">
+            <div class="form-group">
+                <label for="Category">Category:</label>
+                <select name="Category" id="Category" required>
+                    <option value="Shirts">Shirts</option>
+                    <option value="Pants">Pants</option>
+                    <option value="Caps">Caps</option>
+                    <option value="Dress">Dress</option>
+                    <option value="Jackets">Jackets</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Shorts">Shorts</option>
+                    <option value="Swimwear">Swimwear</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Date">Target Date:</label>
+                <input type="date" id="Date" name="Date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Lag1">Lag 1 (Sales previous day):</label>
+                <input type="number" step="any" id="Lag1" name="Lag1" placeholder="e.g. 5200" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Lag7">Lag 7 (Sales 7 days ago):</label>
+                <input type="number" step="any" id="Lag7" name="Lag7" placeholder="e.g. 4800" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Rolling7">Rolling 7 (7-day average):</label>
+                <input type="number" step="any" id="Rolling7" name="Rolling7" placeholder="e.g. 5000" required>
+            </div>
+
+            <button type="submit">Predict & Save Forecast</button>
+        </form>
+
+        {% if prediction is defined and prediction %}
+        <div class="result">
+            <strong>Predicted Sales:</strong> ${{ prediction }} <br>
+            <small style="font-size: 12px; color: #555;">Data successfully saved!</small>
+        </div>
+        {% endif %}
+
+        {% if error is defined and error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

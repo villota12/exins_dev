@@ -1,0 +1,92 @@
+ * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            width: 270px;
+            background-color: #403935;
+            color: white;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        nav h1 {
+            font-size: 26px;
+            text-align: center;
+            color: #fb6f04;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li:hover {
+            background: #574e49;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav hr {
+            border: 0;
+            height: 1px;
+            background: #574e49;
+            margin: 15px 0;
+        }
+
+        .submenu {
+            display: none;
+            padding-left: 15px;
+            margin-top: 8px;
+        }
+
+        nav ul li:hover .submenu {
+            display: block;
+        }
+
+        .submenu li {
+            padding: 8px 10px;
+            margin-bottom: 4px;
+            border-radius: 4px;
+        }
+
+        .submenu li:hover {
+            background: #fb6f04;
+        }
+
+        .submenu li:hover a {
+            color: white;
+        }
+
+        iframe {
+            flex-grow: 1;
+            border: none;
+            background-color: #f4f4f4;
+        }
